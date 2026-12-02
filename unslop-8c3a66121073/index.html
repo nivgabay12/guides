@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>מדריך Unslop בעברית - ניב גבאי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f6f1e8;
+    --paper-2: #efe7da;
+    --card: #fffdf9;
+    --ink: #1f1c18;
+    --ink-2: #5a534a;
+    --ink-3: #8a8277;
+    --copper: #b4632e;
+    --copper-soft: #f3e3d6;
+    --line: rgba(31, 28, 24, .10);
+    --code-bg: #24211d;
+    --code-ink: #f1ebe1;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 17px/1.7 "Heebo", system-ui, sans-serif;
+  }
+  .wrap { max-width: 760px; margin-inline: auto; padding: 48px 20px 80px; }
+  header { padding-block-end: 28px; border-block-end: 1px solid var(--line); margin-block-end: 36px; }
+  .eyebrow { color: var(--copper); font-weight: 500; font-size: 15px; margin: 0 0 8px; }
+  h1 { font-size: 36px; line-height: 1.25; font-weight: 700; margin: 0 0 14px; }
+  .lead { font-size: 19px; color: var(--ink-2); margin: 0; }
+  h2 { font-size: 24px; line-height: 1.35; font-weight: 700; margin: 52px 0 12px; display: flex; gap: 12px; align-items: baseline; }
+  h2 .num { font: 500 15px/1 "JetBrains Mono", monospace; color: var(--copper); flex: none; }
+  h3 { font-size: 18px; font-weight: 700; margin: 28px 0 8px; }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 14px; padding-inline-start: 22px; }
+  li { margin-block-end: 6px; }
+  a { color: var(--copper); text-underline-offset: 3px; }
+  strong { font-weight: 700; }
+  bdi, code { font-family: "JetBrains Mono", monospace; font-size: .88em; }
+  p code, li code, td code {
+    background: var(--paper-2);
+    padding: 1px 6px;
+    border-radius: 6px;
+    unicode-bidi: isolate;
+    direction: ltr;
+  }
+
+  .toc { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; }
+  .toc p { margin: 0 0 8px; font-weight: 500; }
+  .toc ol { margin: 0; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--copper); }
+
+  .note { background: var(--copper-soft); border-radius: var(--radius); padding: 16px 20px; margin: 18px 0; }
+  .note p:last-child { margin: 0; }
+
+  .code {
+    position: relative;
+    background: var(--code-bg);
+    color: var(--code-ink);
+    border-radius: var(--radius);
+    margin: 12px 0 18px;
+  }
+  .code pre {
+    margin: 0;
+    padding: 18px 20px;
+    overflow-x: auto;
+    direction: ltr;
+    text-align: left;
+    font: 400 14.5px/1.6 "JetBrains Mono", monospace;
+    white-space: pre;
+  }
+  .code.he pre { direction: rtl; text-align: right; white-space: pre-wrap; font-family: "Heebo", sans-serif; font-size: 16px; }
+  .copy {
+    position: absolute;
+    inset-block-start: 10px;
+    inset-inline-start: 10px;
+    background: transparent;
+    color: var(--code-ink);
+    border: 1px solid rgba(241, 235, 225, .25);
+    border-radius: 8px;
+    font: 500 13px/1 "Heebo", sans-serif;
+    padding: 7px 12px;
+    cursor: pointer;
+  }
+  .copy:hover { background: rgba(241, 235, 225, .1); }
+  .code pre { padding-inline-end: 20px; }
+  .code:not(.he) pre { padding-block-start: 46px; }
+  .code.he pre { padding-block-start: 46px; }
+
+  .table-wrap { overflow-x: auto; margin: 12px 0 18px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 16px; }
+  th, td { text-align: start; padding: 12px 14px; border-block-end: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 500; color: var(--ink-2); background: var(--paper-2); }
+  tr:last-child td { border-block-end: 0; }
+
+  .steps { list-style: none; padding: 0; counter-reset: s; }
+  .steps > li { counter-increment: s; position: relative; padding-inline-start: 40px; margin-block-end: 16px; }
+  .steps > li::before {
+    content: counter(s);
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 2px;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    font: 500 14px/26px "JetBrains Mono", monospace;
+    text-align: center;
+  }
+
+  footer { margin-block-start: 64px; padding-block-start: 22px; border-block-start: 1px solid var(--line); color: var(--ink-3); font-size: 15px; }
+  footer p { margin: 0 0 6px; }
+
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .wrap { padding-block-start: 32px; }
+    h1 { font-size: 29px; }
+    h2 { font-size: 21px; margin-block-start: 40px; }
+    .lead { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header>
+  <p class="eyebrow">מדריך מעשי · ניב גבאי</p>
+  <h1>איך מורידים מאפליקציה את מה שמסגיר שהיא נבנתה ב-AI</h1>
+  <p class="lead">מדריך בעברית לכלי הקוד הפתוח Unslop: מה הוא עושה, איך מתקינים אותו בכמה דקות, ואיך משתמשים בו נכון על מסכים בעברית, מימין לשמאל.</p>
+</header>
+
+<nav class="toc" aria-label="תוכן המדריך">
+  <p>מה יש כאן</p>
+  <ol>
+    <li><a href="#what">מה זה Unslop ולמה זה חשוב</a></li>
+    <li><a href="#install">התקנה ב-Claude Code</a></li>
+    <li><a href="#use">איך משתמשים</a></li>
+    <li><a href="#signs">הסימנים שמסגירים מסך שנבנה ב-AI</a></li>
+    <li><a href="#rtl">כללי עברית ומימין לשמאל</a></li>
+    <li><a href="#prompt">פרומפט מוכן להעתקה למסך בעברית</a></li>
+    <li><a href="#tips">טיפים לפני שמתחילים</a></li>
+  </ol>
+</nav>
+
+<section id="what">
+  <h2><span class="num">01</span>מה זה Unslop ולמה זה חשוב</h2>
+  <p>כשבונים אפליקציה עם AI, היא יוצאת עובדת, אבל היא גם נראית כמו אלף אפליקציות אחרות שנבנו ככה. לקוח שרואה את המסך כמה שניות מזהה את זה, גם אם הוא לא יודע להגיד למה. וזה מוריד אמון.</p>
+  <p><strong>Unslop</strong> הוא סקיל (תוסף) ל-Claude Code, וגם ל-Codex ול-Google Antigravity. הוא עובר על המסך שלכם כמו מעצב שעושה ביקורת:</p>
+  <ul>
+    <li><strong>מאתר</strong> כל סימן שמסגיר AI ומראה איפה הוא נמצא בקוד.</li>
+    <li><strong>מציע כיוון עיצובי</strong> שמבוסס על המוצר שלכם, לא תבנית כללית.</li>
+    <li><strong>מתקן בשלבים:</strong> ריווח, צבע, אייקונים, טקסט, טיפוגרפיה, פריסה, פרטים, ויזואלים ותנועה, בסדר הזה.</li>
+  </ul>
+  <p>הוא לא משנה הכול לבד. קודם הוא מציג את מה שמצא ואת הכיוון, ורק אחרי שאתם מאשרים הוא נוגע בקוד. ואם המסך כבר טוב, הוא יגיד לכם את זה ויציע רק כמה שיפורים קטנים.</p>
+  <p>הוא עובד עם מה שהמסך בנוי בו: Next.js, React, Vue, Svelte, Tailwind או HTML ו-CSS רגילים. גם על דשבורדים, אפליקציות ודפי נחיתה, ואפילו על אתר חי כשיש לכם רק קישור.</p>
+</section>
+
+<section id="install">
+  <h2><span class="num">02</span>התקנה ב-Claude Code</h2>
+  <p>פותחים טרמינל ומריצים פקודה אחת. היא מתקינה את הכלי לכל הפרויקטים שלכם:</p>
+  <div class="code"><button class="copy" type="button">העתקה</button><pre>claude plugin install unslop --marketplace heydamir/unslop</pre></div>
+
+  <p>אם יש לכם גרסה ישנה של Claude Code והפקודה לא עובדת, עושים את זה בשני שלבים:</p>
+  <div class="code"><button class="copy" type="button">העתקה</button><pre>claude plugin marketplace add heydamir/unslop
+claude plugin install unslop@heydamir</pre></div>
+
+  <p>אחרי ההתקנה פותחים סשן חדש של Claude Code, או מקלידים <code>/reload-plugins</code> בסשן שכבר פתוח.</p>
+
+  <div class="note">
+    <p><strong>רוצים אותו רק בפרויקט אחד?</strong> מריצים את פקודת ההתקנה מתוך התיקייה הראשית של הפרויקט ומוסיפים בסוף <code>--scope local</code>.</p>
+  </div>
+
+  <h3>משתמשים ב-Codex?</h3>
+  <p>מבקשים ממנו להתקין את הסקיל ישר מהריפו:</p>
+  <div class="code"><button class="copy" type="button">העתקה</button><pre>$skill-installer install https://github.com/heydamir/unslop/tree/main/skills/unslop</pre></div>
+</section>
+
+<section id="use">
+  <h2><span class="num">03</span>איך משתמשים</h2>
+  <p>ב-Claude Code מקלידים <code>/unslop</code> ואחריו מה שאתם רוצים. אפשר גם פשוט לבקש במילים שלכם, והוא יפעיל את הכלי לבד. כמה דוגמאות:</p>
+  <div class="code he"><button class="copy" type="button">העתקה</button><pre>/unslop על הדשבורד הזה</pre></div>
+  <div class="code he"><button class="copy" type="button">העתקה</button><pre>/unslop על ה-hero של https://example.com</pre></div>
+
+  <h3>מה קורה אחרי שמריצים</h3>
+  <ol class="steps">
+    <li><strong>ביקורת.</strong> הוא מציג רשימה של כל סימן שמצא, ואיפה הוא יושב בקוד.</li>
+    <li><strong>כיוון.</strong> הוא מציע אופי למסך, צבע שמופיע רק ברגעים שחשובים, ופרט אחד שהופך את המסך לשלכם. כאן אתם מכוונים אותו: מה מתאים למוצר ומה לא.</li>
+    <li><strong>תיקונים בשלבים.</strong> רק אחרי שאישרתם, הוא עובר שלב אחרי שלב ומתקן.</li>
+  </ol>
+
+  <div class="note">
+    <p><strong>תוספת אופציונלית:</strong> הכלי יודע גם לצלם אתר חי ולהכין סרטון קצר של המסך "לפני ואחרי". בשביל זה צריך להתקין Playwright ו-ffmpeg. לשימוש הרגיל לא צריך אותם.</p>
+  </div>
+</section>
+
+<section id="signs">
+  <h2><span class="num">04</span>הסימנים שמסגירים מסך שנבנה ב-AI</h2>
+  <p>אלה הדברים שהכלי מחפש. כדאי להכיר אותם, כי ברגע שתראו אותם פעם אחת, תזהו אותם בכל מקום.</p>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>מה מסגיר</th><th>במה מחליפים</th></tr></thead>
+    <tbody>
+      <tr><td>מעברי צבע מסגול לכחול או מסגול לוורוד, על רקעים, כרטיסים וכפתורים</td><td>משטח ניטרלי אחד, וצבע הדגשה רק איפה שיש לו משמעות</td></tr>
+      <tr><td>הילות זוהרות סביב כפתורים, אייקונים ותגיות</td><td>להוריד. עומק בא מהבדלי גוון קטנים וקווים דקים</td></tr>
+      <tr><td>אימוג'י במקום אייקונים, כמו 🏠 🚀 💰 🔥</td><td>סט אחד של אייקוני קו, או בלי אייקון בכלל</td></tr>
+      <tr><td>✨ ליד כל דבר שקשור ל-AI</td><td>להוריד</td></tr>
+      <tr><td>כותרות במשקל כבד מאוד (800 ומעלה)</td><td>משקל 400 עד 500, וההיררכיה באה מהגודל</td></tr>
+      <tr><td>רווחים שרירותיים ושורות ברשימה בגבהים שונים</td><td>ריווח קבוע בקפיצות של 4 פיקסלים, גובה אחד לכל השורות</td></tr>
+      <tr><td>כותרת פתיחה כמו "ברוך שובך! 👋" וסימני קריאה</td><td>שם העמוד ככותרת, ומשפטים רגילים בלי סימני קריאה</td></tr>
+      <tr><td>מילות הייפ כמו "מהפכני", "קסם", "חלק לגמרי"</td><td>מה הדבר עושה בפועל</td></tr>
+      <tr><td>תגיות PRO, New ו-Beta בכל מקום</td><td>להוריד, או תגית טקסט שקטה אחת</td></tr>
+      <tr><td>הכול עגול כמו גלולה, מהחיפוש ועד הכרטיסים</td><td>רדיוס לפי גודל הרכיב</td></tr>
+      <tr><td>אנימציות שמהבהבות או "נושמות" על דברים שלא חיים</td><td>סטטי. תנועה רק כשיש לה סיבה</td></tr>
+      <tr><td>כתמי צבע מטושטשים ובועות תלת-ממד מאחורי התוכן</td><td>רקע נקי, או תמונה אמיתית אחת של המוצר</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="rtl">
+  <h2><span class="num">05</span>כללי עברית ומימין לשמאל</h2>
+  <p>החלק הזה הכי חשוב למי שבונה בעברית. לכלי יש קובץ הנחיות מיוחד למסכים מימין לשמאל, וכשהמסך בעברית הכללים שבו גוברים על כל השאר.</p>
+  <p>הנקודה המרכזית: רוב הבעיות במסך עברי שנבנה ב-AI הן לא קישוטים. זה מסך שנבנה משמאל לימין, ופשוט החליפו בו את המילים לעברית. הטקסט רץ לכיוון אחד, וכל מה שמסביבו רץ לכיוון השני. לכן קודם מתקנים את הכיוון, ורק אחרי זה את כל השאר.</p>
+
+  <h3>הכיוון</h3>
+  <ul>
+    <li>בתגית הראשית של העמוד חייב להופיע <code>&lt;html lang="he" dir="rtl"&gt;</code>. בלי זה הדפדפן מיישר את הטקסט לשמאל, בוחר גופנים לא נכונים ושובר סימני פיסוק בסוף שורה.</li>
+    <li>משתמשים במאפיינים "לוגיים" במקום ימין ושמאל, כדי שהמסך יתהפך לבד. ב-CSS: <code>margin-inline-start</code> במקום <code>margin-left</code>, ו-<code>text-align: start</code> במקום <code>text-align: left</code>. ב-Tailwind: <code>ms-*</code>, <code>me-*</code>, <code>ps-*</code>, <code>pe-*</code> ו-<code>text-start</code>, במקום <code>ml-*</code>, <code>mr-*</code> ו-<code>text-left</code>.</li>
+    <li>כל המסך מתהפך: התפריט הצדדי עובר לימין, הלוגו לפינה הימנית העליונה, הכפתור הראשי בזוג בא ראשון מימין, וחץ "חזרה" מצביע ימינה.</li>
+    <li>פסי התקדמות, סליידרים ושלבים מתמלאים מימין.</li>
+    <li>לא הופכים קונטיינר שלם עם <code>scaleX(-1)</code>, כי זה הופך גם את הטקסט שבתוכו.</li>
+  </ul>
+
+  <h3>אייקונים</h3>
+  <ul>
+    <li><strong>הופכים</strong> אייקונים שמראים כיוון או סדר: חצים קדימה ואחורה, חצי "הבא", ביטול ושחזור, חץ תשובה, אייקון שליחה ופתיחת תפריט צד.</li>
+    <li><strong>לא הופכים</strong> אייקונים של חפץ אמיתי או סימן אוניברסלי: נגן וכפתורי מדיה, שעון, וי, זכוכית מגדלת, טלפון, חץ הורדה למטה, לוגואים, וכל אייקון שיש בו אותיות באנגלית.</li>
+  </ul>
+
+  <h3>טקסט מעורב: עברית עם אנגלית ומספרים</h3>
+  <ul>
+    <li>מילים באנגלית, מספרי גרסה, קוד, מיילים וקישורים בתוך משפט עברי עוטפים ב-<code>&lt;bdi&gt;</code>. אחרת הם "גוררים" את סימני הפיסוק לצד הלא נכון.</li>
+    <li>מספרים עם סימן, כמו <bdi dir="ltr">+12%</bdi>, עוטפים ב-<code>&lt;bdi dir="ltr"&gt;</code>. בלי זה הסימן קופץ לצד השני ונכתב <bdi dir="ltr">12%+</bdi>.</li>
+    <li>שדות של מייל, כתובת אתר, טלפון וקוד נשארים משמאל לימין (<code>dir="ltr"</code>), אבל מיושרים לימין (<code>text-align: end</code>) יחד עם שאר השדות.</li>
+    <li>מספרים בטבלה מיושרים לסוף העמודה, שבעברית זה הצד השמאלי.</li>
+  </ul>
+
+  <h3>גופנים</h3>
+  <ul>
+    <li>למסכים בעברית הכלי ממליץ על <strong>Noto Sans Hebrew</strong>, <strong>Heebo</strong> או <strong>Rubik</strong>, גופנים שתוכננו לעברית ויש להם משקלים אמיתיים.</li>
+    <li>לא נותנים לדפדפן לבחור גופן עברי של המערכת כשהגופן שבחרתם הוא לטיני בלבד.</li>
+    <li>בעברית אין אותיות גדולות, אז אין טעם בתוויות באותיות רישיות עם ריווח רחב בין אותיות. היררכיה באה מגודל, משקל וצבע.</li>
+    <li>בלי הטיה (italic) מזויפת. מדגישים במשקל או בצבע.</li>
+    <li>לא מיישרים טקסט קצר לשני הצדדים. מיישרים להתחלה.</li>
+  </ul>
+
+  <h3>הטקסט עצמו</h3>
+  <ul>
+    <li>בלי סימני קריאה, בלי כותרת "ברוך שובך! 👋", ובלי נקודה בסוף תוויות וכפתורים.</li>
+    <li>מילות הייפ נחשבות הייפ גם בעברית: "מהפכני", "קסום", "בלי גבולות", "הכי טוב שיש", "בלחיצת כפתור", "מבוסס בינה מלאכותית". כותבים מה הדבר עושה.</li>
+    <li>טקסט שנשמע מתורגם מאנגלית, או שבכל תווית יש משלב אחר, כותבים מחדש בקול אחד.</li>
+    <li>תוויות קצרות: "חיפוש", לא "חפשו כל דבר...".</li>
+  </ul>
+</section>
+
+<section id="prompt">
+  <h2><span class="num">06</span>פרומפט מוכן להעתקה למסך בעברית</h2>
+  <p>מעתיקים, מדביקים ב-Claude Code, ומחליפים את מה שבסוגריים:</p>
+  <div class="code he"><button class="copy" type="button">העתקה</button><pre>/unslop על [שם המסך או הקובץ].
+המסך בעברית, מימין לשמאל. קרא את rtl.md לפני השלבים, והכללים שם גוברים.
+קודם תן לי רשימה של כל הסימנים שמצאת וכיוון עיצובי, ואל תשנה כלום לפני שאני מאשר.
+המוצר: [משפט אחד על מה המוצר עושה ולמי].</pre></div>
+  <p>המשפט האחרון חשוב. ממנו הכלי בונה את הכיוון העיצובי, וככה המסך יוצא שלכם ולא עוד תבנית.</p>
+</section>
+
+<section id="tips">
+  <h2><span class="num">07</span>טיפים לפני שמתחילים</h2>
+  <ul>
+    <li><strong>מריצים על עותק.</strong> לא על המערכת החיה שלקוחות עובדים בה. בודקים, מאשרים, ורק אז מעבירים.</li>
+    <li><strong>מתחילים ממסך אחד.</strong> המסך שהלקוח רואה ראשון. כשרואים מה הכלי עושה, ממשיכים לשאר.</li>
+    <li><strong>מכוונים בשלב הכיוון.</strong> זה הרגע הכי זול לתקן אותו. אחרי שהוא התחיל לערוך, כל שינוי כיוון עולה יותר.</li>
+    <li><strong>זה לא מחליף מעצב.</strong> זה מוריד את מה שמסגיר שהמסך נבנה ב-AI. למוצר עם מותג ושפה עיצובית מלאה, עדיין שווה מעצב.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Unslop נוצר על ידי Damir Sokolovsky (<a href="https://x.com/heydamir" rel="noopener">@heydamir</a>) ומופץ ברישיון CC BY 4.0. הקוד המקורי וההנחיות המלאות באנגלית: <a href="https://github.com/heydamir/unslop" rel="noopener">github.com/heydamir/unslop</a>.</p>
+  <p>המדריך הזה הוא הסבר ותרגום חופשי לעברית מאת ניב גבאי, ולא חלק רשמי מהכלי.</p>
+</footer>
+
+</main>
+<script>
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.parentElement.querySelector('pre').innerText;
+      navigator.clipboard.writeText(text).then(function () {
+        var old = btn.textContent;
+        btn.textContent = 'הועתק';
+        setTimeout(function () { btn.textContent = old; }, 1600);
+      });
+    });
+  });
+</script>
+</body>
+</html>
